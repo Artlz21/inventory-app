@@ -1,0 +1,42 @@
+services:
+  app:
+    build: .
+    container_name: grocery-app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      MONGO_URI: mongodb://root:example@mongo:27017
+      MONGO_DATABASE: grocery_inventory
+      MONGO_COLLECTION: inventory_items
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - appnet
+
+  mongo:
+    image: mongo:7
+    container_name: grocery-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+      MONGO_INITDB_DATABASE: grocery_inventory
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "mongodb://root:example@localhost:27017/admin", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    driver: bridge
+
+volumes:
+  mongo_data:

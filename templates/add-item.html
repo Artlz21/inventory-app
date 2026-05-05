@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Item</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+                <h1 class="mb-3 text-dark">Add Item Form</h1>
+                <p class="text-muted">Add a new grocery item to the inventory.</p>
+
+                <form action="/add-item" method="POST" class="mt-4">
+                    <div class="mb-3">
+                        <label for="item-name" class="form-label">Item Name:</label>
+                        <input type="text" id="item-name" name="item-name" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="item-date" class="form-label">Date:</label>
+                        <input type="date" id="item-date" name="item-date" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="item-quantity" class="form-label">Quantity:</label>
+                        <input type="number" id="item-quantity" name="item-quantity" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="item-unit" class="form-label">Unit Type:</label>
+                        <input type="text" id="item-unit" name="item-unit" class="form-control" placeholder="bags, cans, pounds, gallons..." required>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Add Item</button>
+                        <a href="/" class="btn btn-outline-secondary">Back</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
