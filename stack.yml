@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  app:
+    image: YOUR_DOCKERHUB_USERNAME/grocery-app:latest
+    environment:
+      MONGO_URI: mongodb://root:example@mongo:27017
+      MONGO_DATABASE: grocery_inventory
+      MONGO_COLLECTION: inventory_items
+    networks:
+      - appnet
+    ports:
+      - "8000:8000"
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+
+  mongo:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: grocery_inventory
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - appnet
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      restart_policy:
+        condition: on-failure
+
+networks:
+  appnet:
+    driver: overlay
+
+volumes:
+  mongo_data:
