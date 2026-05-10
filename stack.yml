@@ -2,9 +2,9 @@ version: "3.9"
 
 services:
   app:
-    image: YOUR_DOCKERHUB_USERNAME/grocery-app:latest
+    image: darrenloz/grocery-app:latest
     environment:
-      MONGO_URI: mongodb://root:example@mongo:27017
+      MONGO_URI: mongodb://root:password@mongo:27017
       MONGO_DATABASE: grocery_inventory
       MONGO_COLLECTION: inventory_items
     networks:
